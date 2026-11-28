@@ -112,9 +112,9 @@ function renderCatalogTable() {
       '<td class="r">' + stockBadge + reservedNote + '</td>' +
       '<td class="c">' +
       '<div class="qty-stepper">' +
-      '<button type="button" class="qty-btn" onclick="stepQty(' + p.id + ', -1)">-</button>' +
-      '<input type="number" min="0" value="' + curQty + '" id="qty-' + p.id + '" onchange="onQtyInput(' + p.id + ', this.value)">' +
-      '<button type="button" class="qty-btn" onclick="stepQty(' + p.id + ', 1)">+</button>' +
+      '<button type="button" class="qty-btn" aria-label="Decrease quantity" onclick="stepQty(' + p.id + ', -1)">−</button>' +
+      '<input type="number" min="0" inputmode="numeric" aria-label="Order quantity" value="' + curQty + '" id="qty-' + p.id + '" onchange="onQtyInput(' + p.id + ', this.value)">' +
+      '<button type="button" class="qty-btn" aria-label="Increase quantity" onclick="stepQty(' + p.id + ', 1)">+</button>' +
       '</div>' +
       '</td>' +
       '</tr>';
@@ -428,10 +428,15 @@ function loadGstReconciliation() {
 
 function showTab(which) {
   var tabs = ['new', 'orders', 'khata', 'audit'];
+  var headings = { new: 'New order', orders: 'Order history', khata: 'Customer khata', audit: 'Inventory & GST' };
+  document.getElementById('workspace-title').textContent = headings[which];
   for (var i = 0; i < tabs.length; i++) {
     var t = tabs[i];
     document.getElementById('view-' + t).style.display = (t === which) ? '' : 'none';
-    document.getElementById('tab-' + t).className = (t === which) ? 'tab-link active' : 'tab-link';
+    var link = document.getElementById('tab-' + t);
+    link.classList.toggle('active', t === which);
+    if (t === which) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
   }
   if (which === 'orders') loadOrders();
   if (which === 'khata') loadCustomersDropdown();
