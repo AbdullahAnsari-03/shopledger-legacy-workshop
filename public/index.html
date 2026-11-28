@@ -7,67 +7,58 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <aside class="sidebar">
       <div class="brand">
-        <div class="brand-logo">SL</div>
+        <div class="brand-logo" aria-hidden="true">SL</div>
         <div>
-          <div class="brand-title">
-            ShopLedger <span class="version-pill">v0.8.4</span>
-          </div>
-          <div class="brand-sub" id="shop-subtitle">Corner Shop Kirana &amp; Wholesale &middot; Sadashiv Peth, Pune</div>
+          <div class="brand-title">ShopLedger</div>
         </div>
+      </div>
+      <nav class="tabs-bar" id="tabs" aria-label="ShopLedger workspace">
+        <a href="#new" id="tab-new" class="tab-link active" aria-current="page">New order</a>
+        <a href="#orders" id="tab-orders" class="tab-link">Order history <span class="tab-badge" id="badge-orders">0</span></a>
+        <a href="#khata" id="tab-khata" class="tab-link">Customer khata</a>
+        <a href="#audit" id="tab-audit" class="tab-link">Inventory &amp; GST <span class="tab-badge warn" id="badge-audit">!</span></a>
+      </nav>
+  </aside>
+
+  <main class="container" id="workspace" tabindex="-1">
+    <header class="topbar">
+      <div>
+        <div class="brand-sub" id="shop-subtitle">Corner Shop Kirana &amp; Wholesale &middot; Sadashiv Peth, Pune</div>
+        <h1 id="workspace-title">New order</h1>
       </div>
       <div class="topbar-meta">
         <span class="meta-chip" id="shop-gstin">GSTIN: 27AAAAA0000A1Z5</span>
-        <button class="alert-chip" id="recon-alert-btn" title="View Accountant Invoice Reconciliation">
-          <span class="dot"></span>
+        <button type="button" class="alert-chip" id="recon-alert-btn" title="View Accountant Invoice Reconciliation">
+          <span class="dot" aria-hidden="true"></span>
           <span id="recon-alert-text">Checking GST Reconciliation...</span>
         </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <!-- KPI Summary Row -->
-    <section class="kpi-grid" id="kpi-strip">
+    <section class="kpi-grid" id="kpi-strip" aria-label="Shop summary">
       <div class="kpi-card">
         <div class="kpi-label">Gross Order Revenue</div>
         <div class="kpi-value" id="kpi-revenue">₹0.00</div>
         <div class="kpi-foot" id="kpi-tax">GST Collected: ₹0.00 &middot; Discounts: ₹0.00</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Orders Desk</div>
+        <div class="kpi-label">Orders</div>
         <div class="kpi-value" id="kpi-orders">0</div>
         <div class="kpi-foot" id="kpi-orders-sub">0 active &middot; 0 pending &middot; 0 cancelled</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Khata Receivables (Credit Due)</div>
+        <div class="kpi-label">Khata receivables</div>
         <div class="kpi-value" id="kpi-khata">₹0.00</div>
-        <div class="kpi-foot">Across registered retail &amp; wholesale accounts</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Stock &amp; Invoice Audit</div>
+        <div class="kpi-label">Inventory</div>
         <div class="kpi-value" id="kpi-stock">0 SKUs</div>
         <div class="kpi-foot" id="kpi-stock-sub">0 out of stock &middot; 0 low stock</div>
       </div>
     </section>
-
-    <!-- Navigation Tabs -->
-    <nav class="tabs-bar" id="tabs">
-      <a href="#new" id="tab-new" class="tab-link active">
-        New Order (POS)
-      </a>
-      <a href="#orders" id="tab-orders" class="tab-link">
-        Order History <span class="tab-badge" id="badge-orders">0</span>
-      </a>
-      <a href="#khata" id="tab-khata" class="tab-link">
-        Customer Khata (Credit)
-      </a>
-      <a href="#audit" id="tab-audit" class="tab-link">
-        Inventory &amp; GST Audit <span class="tab-badge warn" id="badge-audit">!</span>
-      </a>
-    </nav>
 
     <!-- TAB 1: NEW ORDER (POS) -->
     <section id="view-new" class="tab-view">
@@ -76,12 +67,12 @@
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Product Catalog &amp; Stock</h2>
-              <p class="panel-desc">Select quantities to add items to the current bill. GST is calculated per HSN slab.</p>
+              <h2 class="panel-title">Product catalog</h2>
             </div>
             <div class="search-box">
-              <input type="text" id="pos-search" placeholder="Search item, SKU, or HSN...">
+              <input type="search" id="pos-search" aria-label="Search products by name, SKU, or HSN" placeholder="Search name, SKU, or HSN">
             </div>
+            <a class="btn btn-ghost btn-sm jump-to-bill" href="#bill-title">View current bill</a>
           </div>
 
           <div class="category-pills" id="pos-categories">
@@ -109,11 +100,10 @@
         </div>
 
         <!-- Right: Billing Drawer -->
-        <aside class="panel pos-drawer">
+        <aside class="panel pos-drawer" aria-labelledby="bill-title">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Current Bill Desk</h2>
-              <p class="panel-desc">Configure customer, promo code, and payment mode</p>
+              <h2 class="panel-title" id="bill-title">Current bill</h2>
             </div>
             <button type="button" class="btn btn-ghost btn-sm" id="clear-cart">Clear</button>
           </div>
@@ -135,16 +125,16 @@
               <div class="form-group">
                 <label for="payment-mode">Payment Mode</label>
                 <select id="payment-mode">
-                  <option value="cash">Cash Counter</option>
-                  <option value="upi">UPI / QR Scan</option>
-                  <option value="khata">Khata (Customer Credit)</option>
+                  <option value="cash">Cash</option>
+                  <option value="upi">UPI</option>
+                  <option value="khata">Khata credit</option>
                 </select>
               </div>
               <div class="form-group">
                 <label for="order-status">Fulfillment Status</label>
                 <select id="order-status">
-                  <option value="completed">Completed (Immediate)</option>
-                  <option value="pending">Pending Dispatch</option>
+                  <option value="completed">Completed</option>
+                  <option value="pending">Awaiting dispatch</option>
                 </select>
               </div>
             </div>
@@ -160,7 +150,7 @@
                 <span class="promo-chip" data-code="WELCOME" title="5% off welcome promo">WELCOME</span>
                 <span class="promo-chip" data-code="WHOLESALE15" title="15% off above ₹2000 (max ₹400)">WHOLESALE15</span>
               </div>
-              <div id="coupon-feedback" class="field-hint"></div>
+              <div id="coupon-feedback" class="field-hint" role="status"></div>
             </div>
 
             <div class="cart-preview-box">
@@ -191,7 +181,7 @@
               Place Order &amp; Commit Stock
             </button>
 
-            <div id="msg"></div>
+            <div id="msg" role="status"></div>
           </div>
         </aside>
       </div>
@@ -235,9 +225,9 @@
           </div>
         </div>
 
-        <div id="orders-action-msg"></div>
+        <div id="orders-action-msg" role="status"></div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Orders table">
           <table id="orders" class="data-table">
             <thead>
               <tr>
@@ -272,9 +262,9 @@
             </div>
           </div>
 
-          <div id="khata-msg"></div>
+          <div id="khata-msg" role="status"></div>
 
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Customer accounts table">
             <table id="customers-table" class="data-table">
               <thead>
                 <tr>
@@ -348,7 +338,7 @@
           <div id="recon-summary-pill" class="status-pill cancelled">Checking...</div>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="GST reconciliation table">
           <table id="recon-table" class="data-table">
             <thead>
               <tr>
@@ -380,7 +370,7 @@
           </div>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Inventory table">
           <table id="inventory-audit-table" class="data-table">
             <thead>
               <tr>
